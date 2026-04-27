@@ -263,6 +263,7 @@ const handleSubmitRepair = () => {
     if (index > -1) {
       records.value[index].status = 'repairing'
       records.value[index].repairMethod = repairForm.value.method
+      records.value = [...records.value]
     }
     ElMessage.success('已开始修复')
     detailDialogVisible.value = false
@@ -290,6 +291,7 @@ const handleSubmitComplete = () => {
     if (index > -1) {
       records.value[index].status = 'repaired'
       records.value[index].repairTime = new Date().toLocaleString('zh-CN')
+      records.value = [...records.value]
     }
     ElMessage.success('修复完成')
     completeDialogVisible.value = false

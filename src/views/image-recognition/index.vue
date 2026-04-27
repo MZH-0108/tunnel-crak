@@ -402,7 +402,7 @@ const handleSubmit = async () => {
           tunnelId: addForm.value.tunnelId,
           tunnelName: tunnel?.name || '',
           position: addForm.value.position,
-          imageUrl: uploadedFiles.value[0]?.url || 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tunnel%20inspection%20image%20concrete%20wall&image_size=square_hd',
+          imageUrl: uploadedFiles.value[0]?.url || 'https://picsum.photos/400/300?random=' + (records.value.length + 20),
           uploadTime: new Date().toLocaleString('zh-CN'),
           status: 'analyzing'
         }

@@ -49,7 +49,8 @@ export const mockDiseaseWarnings: DiseaseWarning[] = [
     level: 'high',
     description: '发现长约1.2米的纵向裂缝，宽度约2mm，存在渗漏水痕迹',
     detectTime: '2024-04-26 09:30:00',
-    status: 'pending'
+    status: 'pending',
+    image: 'https://picsum.photos/400/300?random=1'
   },
   {
     id: '2',
@@ -60,7 +61,8 @@ export const mockDiseaseWarnings: DiseaseWarning[] = [
     level: 'medium',
     description: '发现长约0.8米的横向裂缝，宽度约1mm',
     detectTime: '2024-04-25 14:20:00',
-    status: 'processing'
+    status: 'processing',
+    image: 'https://picsum.photos/400/300?random=2'
   },
   {
     id: '3',
@@ -71,7 +73,8 @@ export const mockDiseaseWarnings: DiseaseWarning[] = [
     level: 'low',
     description: '发现多处网状裂缝，分布范围约0.5平方米',
     detectTime: '2024-04-24 10:10:00',
-    status: 'resolved'
+    status: 'resolved',
+    image: 'https://picsum.photos/400/300?random=3'
   },
   {
     id: '4',
@@ -82,7 +85,8 @@ export const mockDiseaseWarnings: DiseaseWarning[] = [
     level: 'high',
     description: '发现长约2.5米的纵向裂缝，宽度约3mm，伴有钢筋锈蚀',
     detectTime: '2024-04-26 09:40:00',
-    status: 'pending'
+    status: 'pending',
+    image: 'https://picsum.photos/400/300?random=4'
   },
   {
     id: '5',
@@ -93,7 +97,8 @@ export const mockDiseaseWarnings: DiseaseWarning[] = [
     level: 'medium',
     description: '发现拱顶位置有渗漏水现象，水迹面积约0.3平方米',
     detectTime: '2024-04-25 15:00:00',
-    status: 'processing'
+    status: 'processing',
+    image: 'https://picsum.photos/400/300?random=5'
   }
 ]
 
@@ -165,7 +170,7 @@ export const mockImageRecords: ImageRecord[] = [
     tunnelId: '1',
     tunnelName: '青山隧道',
     position: 'K1+200拱顶',
-    imageUrl: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tunnel%20crack%20detection%20image%20with%20concrete%20wall%20showing%20visible%20cracks&image_size=square_hd',
+    imageUrl: 'https://picsum.photos/400/300?random=10',
     uploadTime: '2024-04-25 14:30:00',
     status: 'completed',
     aiResult: {
@@ -184,7 +189,7 @@ export const mockImageRecords: ImageRecord[] = [
     tunnelId: '2',
     tunnelName: '秀水隧道',
     position: 'K0+900右侧边墙',
-    imageUrl: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tunnel%20concrete%20wall%20inspection%20image%20showing%20minor%20cracks&image_size=square_hd',
+    imageUrl: 'https://picsum.photos/400/300?random=11',
     uploadTime: '2024-04-24 10:15:00',
     status: 'analyzing'
   },
@@ -193,7 +198,7 @@ export const mockImageRecords: ImageRecord[] = [
     tunnelId: '3',
     tunnelName: '长风隧道',
     position: 'K2+100左侧拱顶',
-    imageUrl: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tunnel%20damage%20inspection%20image%20showing%20severe%20concrete%20cracks%20and%20water%20leakage&image_size=square_hd',
+    imageUrl: 'https://picsum.photos/400/300?random=12',
     uploadTime: '2024-04-23 16:45:00',
     status: 'completed',
     aiResult: {

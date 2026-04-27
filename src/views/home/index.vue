@@ -70,7 +70,7 @@
           <template #header>
             <div class="card-header">
               <span>隧道健康状态列表</span>
-              <el-button type="primary" link size="small">查看全部</el-button>
+              <el-button type="primary" link size="small" @click="handleViewAllTunnels">查看全部</el-button>
             </div>
           </template>
           <el-table :data="tunnels" style="width: 100%">
@@ -150,6 +150,40 @@
         </el-card>
       </el-col>
     </el-row>
+
+    <el-dialog
+      v-model="tunnelDetailDialogVisible"
+      title="隧道健康状态列表"
+      width="80%"
+      :close-on-click-modal="false"
+    >
+      <el-table :data="tunnels" style="width: 100%">
+        <el-table-column prop="id" label="编号" width="80" />
+        <el-table-column prop="name" label="隧道名称" width="150" />
+        <el-table-column prop="location" label="位置" show-overflow-tooltip />
+        <el-table-column prop="length" label="长度(米)" width="120" />
+        <el-table-column prop="healthScore" label="健康评分" width="140">
+          <template #default="{ row }">
+            <el-progress
+              :percentage="row.healthScore"
+              :color="getHealthColor(row.healthScore)"
+              :stroke-width="12"
+            />
+          </template>
+        </el-table-column>
+        <el-table-column prop="status" label="状态" width="100">
+          <template #default="{ row }">
+            <el-tag :type="getStatusType(row.status)" effect="dark">
+              {{ getStatusText(row.status) }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="lastInspectTime" label="最后巡检时间" width="180" />
+      </el-table>
+      <template #footer>
+        <el-button @click="tunnelDetailDialogVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
 
     <el-dialog
       v-model="disposeDialogVisible"
@@ -233,7 +267,7 @@
             <div class="ai-analysis-container">
               <div class="ai-image">
                 <img
-                  :src="mockAiImage"
+                  :src="currentWarning?.image || mockAiImage"
                   alt="AI分析图像"
                   class="analysis-image"
                 />
@@ -305,7 +339,10 @@ const tunnels = ref<Tunnel[]>(mockTunnels)
 const warnings = ref<DiseaseWarning[]>(mockDiseaseWarnings)
 const statistics = ref(mockStatistics)
 
-const mockAiImage = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tunnel%20crack%20detection%20AI%20analysis%20image%20showing%20concrete%20cracks%20with%20red%20bounding%20boxes%20and%20measurement%20markers&image_size=square_hd'
+const mockAiImage = 'https://picsum.photos/400/300?random=20'
+
+const tunnelDetailDialogVisible = ref(false)
+const currentTunnel = ref<Tunnel | null>(null)
 
 const disposeForm = ref({
   method: '',
@@ -375,6 +412,10 @@ const getWarningStatusText = (status: string) => {
     resolved: '已处理'
   }
   return map[status] || '未知'
+}
+
+const handleViewAllTunnels = () => {
+  tunnelDetailDialogVisible.value = true
 }
 
 const handleDispose = (warning: DiseaseWarning) => {

@@ -244,7 +244,7 @@ const handleRegister = async () => {
   width: 560px;
   max-height: 90vh;
   overflow-y: auto;
-  z-index: 1;
+  z-index: 10;
   position: relative;
   animation: slideUp 0.6s ease-out;
 

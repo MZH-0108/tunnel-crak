@@ -193,7 +193,7 @@ const handleLogin = async () => {
     0 25px 80px rgba(0, 0, 0, 0.5),
     0 0 0 1px rgba(255, 255, 255, 0.1);
   width: 520px;
-  z-index: 1;
+  z-index: 10;
   position: relative;
   animation: slideUp 0.6s ease-out;
 

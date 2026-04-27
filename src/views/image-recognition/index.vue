@@ -462,6 +462,17 @@ const handleDelete = (record: ImageRecord) => {
     width: 60px;
     height: 60px;
     border-radius: 4px;
+    z-index: 10;
+  }
+
+  :deep(.el-table__cell) {
+    overflow: visible;
+  }
+
+  :deep(.el-table) {
+    .el-image-viewer__wrapper {
+      z-index: 9999 !important;
+    }
   }
 
   .pagination {

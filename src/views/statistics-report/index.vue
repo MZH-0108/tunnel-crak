@@ -216,87 +216,158 @@ const getHealthType = (score: number) => {
   return 'danger'
 }
 
+const diseaseCountData = [12, 15, 18, 22, 20, 25, 28, 24, 26, 30, 22, 18]
+const repairedCountData = [10, 12, 15, 18, 18, 22, 25, 20, 22, 26, 18, 15]
+const pendingCountData = [2, 3, 3, 4, 2, 3, 3, 4, 4, 4, 4, 3]
+const repairRateData = diseaseCountData.map((total, i) => 
+  total > 0 ? Math.round((repairedCountData[i] / total) * 100) : 0
+)
+
 const initTrendChart = () => {
   if (!trendChartRef.value) return
-  trendChart = echarts.init(trendChartRef.value)
-  
-  const option: echarts.EChartsOption = {
-    tooltip: {
-      trigger: 'axis'
-    },
-    legend: {
-      data: ['病害发现', '已修复', '待修复']
-    },
-    grid: {
-      left: '3%',
-      right: '4%',
-      bottom: '3%',
-      containLabel: true
-    },
-    xAxis: {
-      type: 'category',
-      boundaryGap: false,
-      data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
-    },
-    yAxis: {
-      type: 'value'
-    },
-    series: [
-      {
-        name: '病害发现',
-        type: 'line',
-        smooth: true,
-        data: [12, 15, 18, 22, 20, 25, 28, 24, 26, 30, 22, 18],
-        lineStyle: {
-          color: '#f56c6c',
-          width: 3
-        },
-        itemStyle: {
-          color: '#f56c6c'
-        },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(245, 108, 108, 0.3)' },
-            { offset: 1, color: 'rgba(245, 108, 108, 0.05)' }
-          ])
-        }
-      },
-      {
-        name: '已修复',
-        type: 'line',
-        smooth: true,
-        data: [10, 12, 15, 18, 18, 22, 25, 20, 22, 26, 18, 15],
-        lineStyle: {
-          color: '#67c23a',
-          width: 3
-        },
-        itemStyle: {
-          color: '#67c23a'
-        },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(103, 194, 58, 0.3)' },
-            { offset: 1, color: 'rgba(103, 194, 58, 0.05)' }
-          ])
-        }
-      },
-      {
-        name: '待修复',
-        type: 'line',
-        smooth: true,
-        data: [2, 3, 3, 4, 2, 3, 3, 4, 4, 4, 4, 3],
-        lineStyle: {
-          color: '#e6a23c',
-          width: 3
-        },
-        itemStyle: {
-          color: '#e6a23c'
-        }
-      }
-    ]
+  if (!trendChart) {
+    trendChart = echarts.init(trendChartRef.value)
   }
   
-  trendChart.setOption(option)
+  let option: echarts.EChartsOption
+  
+  if (trendType.value === 'count') {
+    option = {
+      tooltip: {
+        trigger: 'axis',
+        formatter: '{b}<br/>{a0}: {c0}个<br/>{a1}: {c1}个<br/>{a2}: {c2}个'
+      },
+      legend: {
+        data: ['病害发现', '已修复', '待修复']
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
+      },
+      yAxis: {
+        type: 'value',
+        name: '数量'
+      },
+      series: [
+        {
+          name: '病害发现',
+          type: 'line',
+          smooth: true,
+          data: diseaseCountData,
+          lineStyle: {
+            color: '#f56c6c',
+            width: 3
+          },
+          itemStyle: {
+            color: '#f56c6c'
+          },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(245, 108, 108, 0.3)' },
+              { offset: 1, color: 'rgba(245, 108, 108, 0.05)' }
+            ])
+          }
+        },
+        {
+          name: '已修复',
+          type: 'line',
+          smooth: true,
+          data: repairedCountData,
+          lineStyle: {
+            color: '#67c23a',
+            width: 3
+          },
+          itemStyle: {
+            color: '#67c23a'
+          },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(103, 194, 58, 0.3)' },
+              { offset: 1, color: 'rgba(103, 194, 58, 0.05)' }
+            ])
+          }
+        },
+        {
+          name: '待修复',
+          type: 'line',
+          smooth: true,
+          data: pendingCountData,
+          lineStyle: {
+            color: '#e6a23c',
+            width: 3
+          },
+          itemStyle: {
+            color: '#e6a23c'
+          }
+        }
+      ]
+    }
+  } else {
+    option = {
+      tooltip: {
+        trigger: 'axis',
+        formatter: '{b}<br/>{a}: {c}%'
+      },
+      legend: {
+        data: ['修复率']
+      },
+      grid: {
+        left: '3%',
+        right: '4%',
+        bottom: '3%',
+        containLabel: true
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月']
+      },
+      yAxis: {
+        type: 'value',
+        name: '修复率',
+        min: 0,
+        max: 100,
+        axisLabel: {
+          formatter: '{value}%'
+        }
+      },
+      series: [
+        {
+          name: '修复率',
+          type: 'line',
+          smooth: true,
+          data: repairRateData,
+          lineStyle: {
+            color: '#409eff',
+            width: 3
+          },
+          itemStyle: {
+            color: '#409eff'
+          },
+          areaStyle: {
+            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              { offset: 0, color: 'rgba(64, 158, 255, 0.3)' },
+              { offset: 1, color: 'rgba(64, 158, 255, 0.05)' }
+            ])
+          },
+          label: {
+            show: true,
+            formatter: '{c}%',
+            position: 'top'
+          }
+        }
+      ]
+    }
+  }
+  
+  trendChart.setOption(option, true)
 }
 
 const initTypeChart = () => {

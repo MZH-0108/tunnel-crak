@@ -1,10 +1,14 @@
 <template>
   <div class="register-container">
+    <div class="background-image"></div>
     <div class="register-box">
       <div class="register-header">
-        <el-icon :size="48" color="#409EFF"><Warning /></el-icon>
+        <div class="logo-icon">
+          <el-icon :size="48"><Warning /></el-icon>
+        </div>
         <h1>用户注册</h1>
-        <p>创建您的账号</p>
+        <p>创建您的系统账号</p>
+        <div class="divider-line"></div>
       </div>
       <el-form
         ref="registerFormRef"
@@ -15,7 +19,7 @@
         <el-form-item prop="username">
           <el-input
             v-model="registerForm.username"
-            placeholder="请输入用户名"
+            placeholder="请输入用户名（3-20个字符）"
             prefix-icon="User"
             size="large"
           />
@@ -40,7 +44,7 @@
           <el-input
             v-model="registerForm.password"
             type="password"
-            placeholder="请输入密码"
+            placeholder="请输入密码（至少6位）"
             prefix-icon="Lock"
             size="large"
             show-password
@@ -64,18 +68,28 @@
             class="register-btn"
             @click="handleRegister"
           >
-            注册
+            立即注册
           </el-button>
         </el-form-item>
         <div class="register-footer">
-          <router-link to="/login">已有账号？立即登录</router-link>
+          <span>已有账号？</span>
+          <router-link to="/login" class="login-link">立即登录</router-link>
         </div>
       </el-form>
     </div>
-    <div class="register-background">
-      <div class="background-shape shape-1"></div>
-      <div class="background-shape shape-2"></div>
-      <div class="background-shape shape-3"></div>
+    <div class="system-info">
+      <div class="info-item">
+        <el-icon :size="24"><Monitor /></el-icon>
+        <span>AI智能识别</span>
+      </div>
+      <div class="info-item">
+        <el-icon :size="24"><DataLine /></el-icon>
+        <span>实时监测预警</span>
+      </div>
+      <div class="info-item">
+        <el-icon :size="24"><FolderOpened /></el-icon>
+        <span>历史档案管理</span>
+      </div>
     </div>
   </div>
 </template>
@@ -159,109 +173,241 @@ const handleRegister = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   position: relative;
   overflow: hidden;
 }
 
-.register-background {
+.background-image {
   position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  z-index: 0;
 
-  .background-shape {
+  &::before {
+    content: '';
     position: absolute;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    animation: float 20s infinite ease-in-out;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
   }
 
-  .shape-1 {
-    width: 300px;
-    height: 300px;
-    top: -100px;
-    left: -100px;
-    animation-delay: 0s;
-  }
-
-  .shape-2 {
-    width: 400px;
-    height: 400px;
-    bottom: -150px;
-    right: -150px;
-    animation-delay: -5s;
-  }
-
-  .shape-3 {
-    width: 200px;
-    height: 200px;
-    top: 50%;
-    left: 50%;
-    animation-delay: -10s;
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(circle at 30% 20%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 70% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(64, 158, 255, 0.1) 0%, transparent 60%);
+    animation: rotate 30s linear infinite;
   }
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translate(0, 0) rotate(0deg);
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
   }
-  25% {
-    transform: translate(50px, -50px) rotate(90deg);
+  100% {
+    transform: translate(60px, 60px);
   }
-  50% {
-    transform: translate(0, -100px) rotate(180deg);
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
   }
-  75% {
-    transform: translate(-50px, -50px) rotate(270deg);
+  100% {
+    transform: rotate(360deg);
   }
 }
 
 .register-box {
-  background: #fff;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  width: 420px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  padding: 50px 70px;
+  border-radius: 20px;
+  box-shadow: 
+    0 25px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
   z-index: 1;
+  position: relative;
+  animation: slideUp 0.6s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    border-radius: 20px 20px 0 0;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 3px;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .register-header {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 35px;
+
+  .logo-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+
+    .el-icon {
+      color: #fff;
+    }
+  }
 
   h1 {
-    margin: 16px 0 8px;
+    margin: 0 0 6px;
     color: #303133;
-    font-size: 24px;
-    font-weight: 600;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
   }
 
   p {
     color: #909399;
     font-size: 14px;
+    margin: 0;
+  }
+
+  .divider-line {
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    margin: 16px auto 0;
+    border-radius: 2px;
   }
 }
 
 .register-form {
+  :deep(.el-form-item) {
+    margin-bottom: 20px;
+
+    .el-input {
+      :deep(.el-input__wrapper) {
+        padding: 14px 18px;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s;
+
+        &:hover,
+        &.is-focus {
+          box-shadow: 0 4px 20px rgba(102, 126, 234, 0.2);
+        }
+      }
+
+      .el-input__inner {
+        font-size: 15px;
+      }
+    }
+  }
+
   .register-btn {
     width: 100%;
-    font-size: 16px;
-    font-weight: 500;
+    height: 52px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+    }
   }
 }
 
 .register-footer {
   text-align: center;
-  margin-top: 20px;
+  margin-top: 28px;
+  font-size: 14px;
+  color: #909399;
 
-  a {
-    color: #409EFF;
+  .login-link {
+    color: #667eea;
     text-decoration: none;
-    font-size: 14px;
+    font-weight: 600;
+    margin-left: 8px;
+    transition: all 0.3s;
 
     &:hover {
+      color: #764ba2;
       text-decoration: underline;
+    }
+  }
+}
+
+.system-info {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  display: flex;
+  gap: 30px;
+  z-index: 1;
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 24px;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
     }
   }
 }

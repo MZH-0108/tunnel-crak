@@ -86,30 +86,163 @@
       </el-main>
     </el-container>
   </el-container>
+
+  <el-dialog
+    v-model="profileDialogVisible"
+    title="个人中心"
+    width="500px"
+  >
+    <el-descriptions :column="1" border v-if="userStore.user">
+      <el-descriptions-item label="用户名">
+        {{ userStore.user.username }}
+      </el-descriptions-item>
+      <el-descriptions-item label="角色">
+        <el-tag :type="userStore.user.role === 'admin' ? 'danger' : 'primary'" effect="dark">
+          {{ userStore.user.role === 'admin' ? '管理员' : '普通用户' }}
+        </el-tag>
+      </el-descriptions-item>
+      <el-descriptions-item label="邮箱">
+        {{ userStore.user.email || '未设置' }}
+      </el-descriptions-item>
+      <el-descriptions-item label="手机号">
+        {{ userStore.user.phone || '未设置' }}
+      </el-descriptions-item>
+      <el-descriptions-item label="创建时间">
+        {{ userStore.user.createTime }}
+      </el-descriptions-item>
+    </el-descriptions>
+  </el-dialog>
+
+  <el-dialog
+    v-model="passwordDialogVisible"
+    title="修改密码"
+    width="500px"
+  >
+    <el-form
+      ref="passwordFormRef"
+      :model="passwordForm"
+      :rules="passwordRules"
+      label-width="100px"
+    >
+      <el-form-item label="原密码" prop="oldPassword">
+        <el-input
+          v-model="passwordForm.oldPassword"
+          type="password"
+          show-password
+          placeholder="请输入原密码"
+        />
+      </el-form-item>
+      <el-form-item label="新密码" prop="newPassword">
+        <el-input
+          v-model="passwordForm.newPassword"
+          type="password"
+          show-password
+          placeholder="请输入新密码（至少6位）"
+        />
+      </el-form-item>
+      <el-form-item label="确认密码" prop="confirmPassword">
+        <el-input
+          v-model="passwordForm.confirmPassword"
+          type="password"
+          show-password
+          placeholder="请确认新密码"
+        />
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="passwordDialogVisible = false">取消</el-button>
+      <el-button type="primary" :loading="passwordLoading" @click="handleChangePassword">
+        确认修改
+      </el-button>
+    </template>
+  </el-dialog>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, reactive } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/store/modules/user'
-import type { RouteLocationNormalizedLoaded } from 'vue-router'
+import type { FormInstance, FormRules } from 'element-plus'
+import { ElMessage } from 'element-plus'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 
 const isCollapse = ref(false)
+const profileDialogVisible = ref(false)
+const passwordDialogVisible = ref(false)
+const passwordLoading = ref(false)
+const passwordFormRef = ref<FormInstance>()
 
 const activeMenu = computed(() => route.path)
-
 const currentTitle = computed(() => route.meta.title as string || '首页')
+
+const passwordForm = reactive({
+  oldPassword: '',
+  newPassword: '',
+  confirmPassword: ''
+})
+
+const validateConfirmPassword = (rule: any, value: string, callback: any) => {
+  if (value === '') {
+    callback(new Error('请确认新密码'))
+  } else if (value !== passwordForm.newPassword) {
+    callback(new Error('两次输入的密码不一致'))
+  } else {
+    callback()
+  }
+}
+
+const passwordRules: FormRules = {
+  oldPassword: [
+    { required: true, message: '请输入原密码', trigger: 'blur' }
+  ],
+  newPassword: [
+    { required: true, message: '请输入新密码', trigger: 'blur' },
+    { min: 6, message: '密码长度不能少于6位', trigger: 'blur' }
+  ],
+  confirmPassword: [
+    { validator: validateConfirmPassword, trigger: 'blur' }
+  ]
+}
 
 const toggleCollapse = () => {
   isCollapse.value = !isCollapse.value
 }
 
+const handleChangePassword = async () => {
+  if (!passwordFormRef.value) return
+  await passwordFormRef.value.validate((valid) => {
+    if (valid) {
+      passwordLoading.value = true
+      setTimeout(() => {
+        if (passwordForm.oldPassword === userStore.user?.password) {
+          if (userStore.user) {
+            userStore.user.password = passwordForm.newPassword
+          }
+          ElMessage.success('密码修改成功')
+          passwordDialogVisible.value = false
+          passwordForm.oldPassword = ''
+          passwordForm.newPassword = ''
+          passwordForm.confirmPassword = ''
+        } else {
+          ElMessage.error('原密码错误')
+        }
+        passwordLoading.value = false
+      }, 1000)
+    }
+  })
+}
+
 const handleCommand = (command: string) => {
   switch (command) {
+    case 'profile':
+      profileDialogVisible.value = true
+      break
+    case 'password':
+      passwordDialogVisible.value = true
+      break
     case 'logout':
       userStore.logout()
       router.push('/login')

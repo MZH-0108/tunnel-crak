@@ -29,11 +29,11 @@
         <el-table-column prop="position" label="采集位置" />
         <el-table-column label="图像预览" width="120">
           <template #default="{ row }">
-            <el-image
+            <img
               :src="row.imageUrl"
-              :preview-src-list="[row.imageUrl]"
-              fit="cover"
+              alt="预览"
               class="table-image"
+              @click="handlePreviewImageFromTable(row)"
             />
           </template>
         </el-table-column>
@@ -225,6 +225,18 @@
     </el-dialog>
 
     <el-dialog
+      v-model="previewImageVisible"
+      title="图片预览"
+      width="80%"
+      :close-on-click-modal="true"
+      center
+    >
+      <div class="image-preview-container">
+        <img :src="previewImageUrl" alt="图片预览" class="preview-full-image" />
+      </div>
+    </el-dialog>
+
+    <el-dialog
       v-model="detailDialogVisible"
       title="图像识别详情"
       width="900px"
@@ -297,6 +309,8 @@ const pageSize = ref(10)
 const addDialogVisible = ref(false)
 const detailDialogVisible = ref(false)
 const submitting = ref(false)
+const previewImageVisible = ref(false)
+const previewImageUrl = ref('')
 
 const records = ref<ImageRecord[]>([...mockImageRecords])
 const tunnels = ref<Tunnel[]>(mockTunnels)
@@ -373,6 +387,11 @@ const handleRemoveImage = (index: number) => {
 
 const handlePreviewImage = (file: UploadFile) => {
   ElMessage.info(`预览图片: ${file.name}`)
+}
+
+const handlePreviewImageFromTable = (record: ImageRecord) => {
+  previewImageUrl.value = record.imageUrl
+  previewImageVisible.value = true
 }
 
 const handleCameraCapture = () => {
@@ -462,16 +481,12 @@ const handleDelete = (record: ImageRecord) => {
     width: 60px;
     height: 60px;
     border-radius: 4px;
-    z-index: 10;
-  }
+    cursor: pointer;
+    object-fit: cover;
+    transition: transform 0.2s;
 
-  :deep(.el-table__cell) {
-    overflow: visible;
-  }
-
-  :deep(.el-table) {
-    .el-image-viewer__wrapper {
-      z-index: 9999 !important;
+    &:hover {
+      transform: scale(1.1);
     }
   }
 
@@ -479,6 +494,20 @@ const handleDelete = (record: ImageRecord) => {
     margin-top: 20px;
     display: flex;
     justify-content: flex-end;
+  }
+}
+
+.image-preview-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+
+  .preview-full-image {
+    max-width: 100%;
+    max-height: 600px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   }
 }
 

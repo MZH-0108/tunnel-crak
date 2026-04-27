@@ -52,20 +52,6 @@
         </div>
       </el-form>
     </div>
-    <div class="system-info">
-      <div class="info-item">
-        <el-icon :size="24"><Monitor /></el-icon>
-        <span>AI智能识别</span>
-      </div>
-      <div class="info-item">
-        <el-icon :size="24"><DataLine /></el-icon>
-        <span>实时监测预警</span>
-      </div>
-      <div class="info-item">
-        <el-icon :size="24"><FolderOpened /></el-icon>
-        <span>历史档案管理</span>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -320,34 +306,6 @@ const handleLogin = async () => {
     &:hover {
       color: #764ba2;
       text-decoration: underline;
-    }
-  }
-}
-
-.system-info {
-  position: absolute;
-  bottom: 40px;
-  right: 40px;
-  display: flex;
-  gap: 30px;
-  z-index: 1;
-
-  .info-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 12px 24px;
-    border-radius: 30px;
-    backdrop-filter: blur(10px);
-    transition: all 0.3s;
-
-    &:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.9);
-      transform: translateY(-2px);
     }
   }
 }

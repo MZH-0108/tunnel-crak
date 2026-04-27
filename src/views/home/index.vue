@@ -28,7 +28,7 @@
           </div>
         </div>
       </div>
-      <div class="stat-card" :style="{ background: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%) }">
+      <div class="stat-card" :style="{ background: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' }">
         <div class="stat-content">
           <el-icon :size="40"><Aim /></el-icon>
           <div class="stat-info">
